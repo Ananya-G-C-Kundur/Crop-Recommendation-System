@@ -1,60 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Development Tab</title>
+    <title>Fertilizer Recommendation</title>
     <style>
         body {
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            padding: 0;
+            font-family: Arial;
+            background: #1e272e;
+            color: #fff;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             height: 100vh;
-            background-color: #1e272e;
-            color: #ecf0f1;
         }
-
-        .development-tab {
-            background-color: #3498db;
-            color: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            max-width: 250px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            animation: popUp 1s ease-in-out infinite alternate;
+        .box {
+            width: 380px;
+            padding: 25px;
+            background: #2d3436;
+            border-radius: 12px;
         }
-
-        .development-tab .oops {
-            color: #e74c3c;
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 10px;
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 6px;
+            border: none;
         }
-
-        .development-tab p {
-            margin: 0;
+        button {
+            width: 100%;
+            background: #0984e3;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            color: white;
             font-size: 16px;
-            line-height: 1.5;
-        }
-
-        @keyframes popUp {
-            from {
-                transform: scale(1);
-            }
-            to {
-                transform: scale(1.05);
-            }
         }
     </style>
 </head>
 <body>
-    <div class="development-tab">
-        <p class="oops">Oops!</p>
-        <p>This tab is currently in the secret laboratory of development. Stay tuned for the grand reveal!</p>
-    </div>
+
+<div class="box">
+    <h2>Fertilizer Recommendation</h2>
+
+    <label>Temperature</label>
+    <input id="temperature" type="number">
+
+    <label>Humidity</label>
+    <input id="humidity" type="number">
+
+    <label>Moisture</label>
+    <input id="moisture" type="number">
+
+    <label>Soil Type</label>
+    <input id="soil_type" placeholder="Sandy, Loamy, Black ...">
+
+    <label>Crop Type</label>
+    <input id="crop_type" placeholder="Maize, Sugarcane ...">
+
+    <label>Nitrogen (N)</label>
+    <input id="N" type="number">
+
+    <label>Phosphorous (P)</label>
+    <input id="P" type="number">
+
+    <label>Potassium (K)</label>
+    <input id="K" type="number">
+
+    <button onclick="getFertilizer()">Get Recommendation</button>
+
+    <h3 id="output"></h3>
+</div>
+
+<script>
+async function getFertilizer() {
+
+    let temperature = document.getElementById("temperature").value;
+    let humidity = document.getElementById("humidity").value;
+    let moisture = document.getElementById("moisture").value;
+    let soil_type = document.getElementById("soil_type").value;
+    let crop_type = document.getElementById("crop_type").value;
+    let N = document.getElementById("N").value;
+    let P = document.getElementById("P").value;
+    let K = document.getElementById("K").value;
+
+    // ------------------------------
+    // ⭐ RANGE VALIDATION
+    // ------------------------------
+    if (N < 0 || N > 100) {
+        alert("Nitrogen (N) must be between 0 and 100");
+        return;
+    }
+    if (P < 0 || P > 100) {
+        alert("Phosphorous (P) must be between 0 and 100");
+        return;
+    }
+    if (K < 0 || K > 100) {
+        alert("Potassium (K) must be between 0 and 100");
+        return;
+    }
+    if (temperature < 0 || temperature > 60) {
+        alert("Temperature must be between 0°C and 60°C");
+        return;
+    }
+    if (humidity < 0 || humidity > 100) {
+        alert("Humidity must be between 0% and 100%");
+        return;
+    }
+    if (moisture < 0 || moisture > 100) {
+        alert("Moisture must be between 0% and 100%");
+        return;
+    }
+
+    // Prepare payload for API
+    let payload = {
+        temperature: temperature,
+        humidity: humidity,
+        moisture: moisture,
+        soil_type: soil_type,
+        crop_type: crop_type,
+        nitrogen: N,
+        phosphorous: P,
+        potassium: K
+    };
+
+    let res = await fetch("http://127.0.0.1:5000/fertilizer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    let data = await res.json();
+    document.getElementById("output").innerText =
+        "Recommended Fertilizer: " + data.recommendation;
+}
+</script>
+
 </body>
 </html>
