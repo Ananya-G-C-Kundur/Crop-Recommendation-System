@@ -215,13 +215,6 @@ These results demonstrate the effectiveness of the Smart Crop Recommendation Sys
 > - For TensorFlow-based disease detection, ensure you have a compatible GPU or CPU for faster processing.
 
 
-
-## 👨‍💻 CONTRIBUTERS
-- [Ravikant Diwakar](https://github.com/ravikant-diwakar)
-- [Amit Kumar](https://github.com/AMITKUMAR7970)
-- [Gaurav Kumar](https://github.com/Gauravkumar1741)
-- Aditya Chaudhary
-
 ## 📷 Screenshots
 
 | Home page | Features | 
